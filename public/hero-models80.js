@@ -42,6 +42,15 @@ export function refineHero(T,rig,cls,race){
  part(spine,new T.BoxGeometry(.32,.045,.10),gold,0,-.19,.09);
  part(spine,new T.OctahedronGeometry(.055),new T.MeshStandardMaterial({color:0x9c72ff,emissive:0x5633aa,emissiveIntensity:.6}),0,.13,.20);
  }
+ if(cls==='Priest'){
+ const ivory=mat(0xe1dac4,.28),gold=mat(0xb18b45,.65);
+ part(head,new T.SphereGeometry(.18,16,10,0,Math.PI*2,0,Math.PI*.58),ivory,0,.11,-.02,1,1.12,1);
+ part(spine,new T.SphereGeometry(.235,16,10),ivory,0,.05,.065,1,1,.48);
+ part(spine,new T.BoxGeometry(.045,.34,.025),gold,0,.025,.19);
+ part(spine,new T.BoxGeometry(.19,.045,.025),gold,0,.09,.19);
+ for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.SphereGeometry(.135,12,8),ivory,0,.015,0,1,.65,1);part(arm,new T.CylinderGeometry(.105,.095,.045,12),gold,0,-.32,0);}
+ part(spine,new T.CylinderGeometry(.16,.23,.38,12),ivory,0,-.28,0);
+ }
  if(cls==='Mage'||cls==='Priest'){for(const side of [-1,1]){const cloth=part(spine,new T.BoxGeometry(.16,.48,.035),bodyMat,side*.14,-.32,-.16);if(cloth)cloth.rotation.z=side*.12;}}
  for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.10,.085,.16,12),bodyMat,0,-.24,0);part(arm,new T.CylinderGeometry(.102,.102,.024,12),edgeMat,0,-.18,0);}
 }
