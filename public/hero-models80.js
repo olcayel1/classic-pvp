@@ -8,6 +8,20 @@ export function refineHero(T,rig,cls,race){
  const bodyMat=mat(base,heavy?.55:0),edgeMat=mat(trim,.45),skinMat=mat(skin),dark=mat(0x30251e);
  function part(parent,geo,m,x,y,z,sx=1,sy=1,sz=1){if(!parent)return;const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o;}
  const head=rig.getObjectByName('Head'),spine=rig.getObjectByName('Spine');
+ if(cls==='Warrior'){
+ const steel=mat(0x85929e,.72), gold=mat(0xb69b60,.65);
+ const helmet=part(head,new T.SphereGeometry(.18,16,12,0,Math.PI*2,0,Math.PI*.65),steel,0,.10,0,1,1.08,.94);
+ part(head,new T.BoxGeometry(.035,.13,.045),gold,0,.045,.165);
+ for(const side of [-1,1]){
+ const cheek=part(head,new T.BoxGeometry(.055,.13,.08),steel,side*.135,.025,.075);if(cheek)cheek.rotation.z=side*.18;
+ const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');
+ const shoulder=part(arm,new T.SphereGeometry(.16,12,8),steel,0,.015,0,1.1,.65,1);
+ part(arm,new T.BoxGeometry(.19,.035,.19),gold,0,-.075,0);
+ }
+ part(spine,new T.SphereGeometry(.24,16,10),steel,0,.08,.065,1,.95,.48);
+ for(let i=0;i<3;i++)part(spine,new T.BoxGeometry(.32-i*.025,.045,.065),steel,0,-.10-i*.045,.15);
+ part(spine,new T.BoxGeometry(.12,.055,.045),gold,0,-.23,.16);
+ }
  // Sculpted ears and facial profile, attached to the animated head.
  for(const side of [-1,1])part(head,new T.SphereGeometry(.04,10,8),skinMat,side*.16,.08,0,.65,1.35,.85);
  if(cls==='Archer'){const q=part(spine,new T.CylinderGeometry(.085,.065,.55,10),dark,.23,-.06,-.22);if(q)q.rotation.z=-.35;for(let k=0;k<4;k++)part(spine,new T.CylinderGeometry(.009,.009,.35,6),edgeMat,.29+k*.035,.28,-.22);}
