@@ -1,0 +1,16 @@
+// Original procedural humanoid meshes; existing animated rig remains the skeleton.
+export function refineHero(T,rig,cls,race){
+ const skin=race==='Orc'?0x788454:0xc49a79;
+ const palette={Warrior:[0x65717d,0xc6a56a],Archer:[0x59452e,0x9b8054],Assassin:[0x292b32,0x74677b],Mage:[0x59364e,0xc9a36a],Priest:[0xd4cdb8,0xb18b45]};
+ const [base,trim]=palette[cls]||palette.Warrior;
+ const heavy=cls==='Warrior'||cls==='Priest';
+ const mat=(color,metalness=0)=>new T.MeshStandardMaterial({color,metalness,roughness:metalness?.42:.82});
+ const bodyMat=mat(base,heavy?.55:0),edgeMat=mat(trim,.45),skinMat=mat(skin),dark=mat(0x30251e);
+ function part(parent,geo,m,x,y,z,sx=1,sy=1,sz=1){if(!parent)return;const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o;}
+ const head=rig.getObjectByName('Head'),spine=rig.getObjectByName('Spine');
+ // Sculpted ears and facial profile, attached to the animated head.
+ for(const side of [-1,1])part(head,new T.SphereGeometry(.04,10,8),skinMat,side*.16,.08,0,.65,1.35,.85);
+ if(cls==='Archer'){const q=part(spine,new T.CylinderGeometry(.085,.065,.55,10),dark,.23,-.06,-.22);if(q)q.rotation.z=-.35;for(let k=0;k<4;k++)part(spine,new T.CylinderGeometry(.009,.009,.35,6),edgeMat,.29+k*.035,.28,-.22);}
+ if(cls==='Mage'||cls==='Priest'){for(const side of [-1,1]){const cloth=part(spine,new T.BoxGeometry(.16,.48,.035),bodyMat,side*.14,-.32,-.16);if(cloth)cloth.rotation.z=side*.12;}}
+ for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.10,.085,.16,12),bodyMat,0,-.24,0);part(arm,new T.CylinderGeometry(.102,.102,.024,12),edgeMat,0,-.18,0);}
+}
