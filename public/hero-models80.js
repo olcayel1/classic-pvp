@@ -34,6 +34,14 @@ export function refineHero(T,rig,cls,race){
  for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.09,.075,.19,10),leather,0,-.31,0);part(arm,new T.CylinderGeometry(.094,.094,.025,10),bronze,0,-.38,0);}
  }
  if(cls==='Archer'){const q=part(spine,new T.CylinderGeometry(.085,.065,.55,10),dark,.23,-.06,-.22);if(q)q.rotation.z=-.35;for(let k=0;k<4;k++)part(spine,new T.CylinderGeometry(.009,.009,.35,6),edgeMat,.29+k*.035,.28,-.22);}
+ if(cls==='Mage'){
+ const cloth=mat(0x49283f),gold=mat(0xc9a36a,.45);
+ part(head,new T.SphereGeometry(.19,16,10,0,Math.PI*2,0,Math.PI*.65),cloth,0,.11,-.035,1,1.18,1.08);
+ part(spine,new T.CylinderGeometry(.15,.26,.48,12),cloth,0,-.24,0);
+ for(const side of [-1,1]){const lapel=part(spine,new T.BoxGeometry(.045,.35,.025),gold,side*.09,.02,.18);if(lapel)lapel.rotation.z=side*.24;const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.085,.13,.23,12),cloth,0,-.26,0);part(arm,new T.CylinderGeometry(.13,.13,.025,12),gold,0,-.38,0);}
+ part(spine,new T.BoxGeometry(.32,.045,.10),gold,0,-.19,.09);
+ part(spine,new T.OctahedronGeometry(.055),new T.MeshStandardMaterial({color:0x9c72ff,emissive:0x5633aa,emissiveIntensity:.6}),0,.13,.20);
+ }
  if(cls==='Mage'||cls==='Priest'){for(const side of [-1,1]){const cloth=part(spine,new T.BoxGeometry(.16,.48,.035),bodyMat,side*.14,-.32,-.16);if(cloth)cloth.rotation.z=side*.12;}}
  for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.10,.085,.16,12),bodyMat,0,-.24,0);part(arm,new T.CylinderGeometry(.102,.102,.024,12),edgeMat,0,-.18,0);}
 }
