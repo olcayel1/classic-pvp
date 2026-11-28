@@ -24,6 +24,15 @@ export function refineHero(T,rig,cls,race){
  }
  // Sculpted ears and facial profile, attached to the animated head.
  for(const side of [-1,1])part(head,new T.SphereGeometry(.04,10,8),skinMat,side*.16,.08,0,.65,1.35,.85);
+ if(cls==='Archer'){
+ const leather=mat(0x59452e),green=mat(0x344b32),bronze=mat(0x9b8054,.4);
+ part(head,new T.SphereGeometry(.185,16,10,0,Math.PI*2,0,Math.PI*.64),green,0,.105,-.025,1,1.12,1.05);
+ part(spine,new T.SphereGeometry(.23,12,10),leather,0,.04,.07,.94,1.05,.46);
+ const strap=part(spine,new T.BoxGeometry(.055,.46,.035),dark,0,.015,.18);if(strap)strap.rotation.z=.55;
+ part(spine,new T.BoxGeometry(.31,.055,.08),leather,0,-.23,.12);
+ part(spine,new T.BoxGeometry(.075,.065,.04),bronze,0,-.23,.18);
+ for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.09,.075,.19,10),leather,0,-.31,0);part(arm,new T.CylinderGeometry(.094,.094,.025,10),bronze,0,-.38,0);}
+ }
  if(cls==='Archer'){const q=part(spine,new T.CylinderGeometry(.085,.065,.55,10),dark,.23,-.06,-.22);if(q)q.rotation.z=-.35;for(let k=0;k<4;k++)part(spine,new T.CylinderGeometry(.009,.009,.35,6),edgeMat,.29+k*.035,.28,-.22);}
  if(cls==='Mage'||cls==='Priest'){for(const side of [-1,1]){const cloth=part(spine,new T.BoxGeometry(.16,.48,.035),bodyMat,side*.14,-.32,-.16);if(cloth)cloth.rotation.z=side*.12;}}
  for(const side of [-1,1]){const arm=rig.getObjectByName(side<0?'LeftArm':'RightArm');part(arm,new T.CylinderGeometry(.10,.085,.16,12),bodyMat,0,-.24,0);part(arm,new T.CylinderGeometry(.102,.102,.024,12),edgeMat,0,-.18,0);}
